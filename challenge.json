@@ -1,0 +1,54 @@
+{
+  "id": "002-infinite-rerender",
+  "number": "002",
+  "title": "Infinite Re-render",
+  "summary": "The tasks page freezes as soon as you pick a filter.",
+  "difficulty": "Beginner",
+  "type": "Debug",
+  "estimatedMinutes": 25,
+  "stack": [
+    "React",
+    "TypeScript"
+  ],
+  "skills": [
+    "debugging",
+    "React",
+    "hooks",
+    "rendering"
+  ],
+  "status": "live",
+  "incident": "Teammates say the Team tasks page freezes as soon as they pick a status filter. It loads fine, and nobody changed the data.",
+  "expectedBehavior": [
+    "The page loads and shows all six tasks.",
+    "Choosing Open or Done filters the list and the page stays responsive.",
+    "Searching by title or person still works, alone or combined with a status filter."
+  ],
+  "evidence": [
+    "Warning: Maximum update depth exceeded.",
+    "    at useVisibleTasks (src/useVisibleTasks.ts)",
+    "    at TaskBoard (src/TaskBoard.tsx)",
+    "footer counter  renders: 4312"
+  ],
+  "evidenceTitle": "browser · console",
+  "mission": "Reproduce the freeze, find what keeps re-rendering, fix it, then run the local tests.",
+  "hints": [
+    "It works on first load. What changes when you pick a filter?",
+    "Read the console warning. Which component and which hook is it pointing at?",
+    "Look at the dependency array of the effect. Is anything in it brand new on every render?"
+  ],
+  "prerequisites": "You need Node.js 20+ and npm. No database needed.",
+  "setup": [
+    {
+      "title": "Install dependencies",
+      "commands": "npm install"
+    },
+    {
+      "title": "Run the app",
+      "commands": "npm run dev",
+      "note": "Open the URL Vite prints, usually http://localhost:5173."
+    }
+  ],
+  "investigate": "Reproduce the freeze before you change anything. Watch the renders counter in the page footer and read the console. Then ask what is making React render again.",
+  "testCommand": "npm test",
+  "verifyNote": "The learner version is broken on purpose, so the filter tests fail until you fix it. After your fix, filtering and searching should both work."
+}
