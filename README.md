@@ -1,4 +1,4 @@
-# DevBoard — Infinite Re-render
+# CompileFox — Infinite Re-render
 
 The Team tasks page freezes as soon as you pick a status filter. Find out why, fix it, and prove the expected behavior with tests.
 
